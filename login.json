@@ -1,0 +1,221 @@
+﻿{
+  "states": {
+    "S0": {
+      "x": 100.0,
+      "y": 100.0,
+      "is_initial": true
+    },
+    "S1": {
+      "x": 297.0,
+      "y": -149.0,
+      "is_initial": false
+    },
+    "S2": {
+      "x": 500.0,
+      "y": 100.0,
+      "is_initial": false
+    }
+  },
+  "initial": "S0",
+  "inputs": [
+    "login",
+    "submit_code",
+    "reset"
+  ],
+  "outputs": [
+    "ok",
+    "err",
+    "locked"
+  ],
+  "vars": {
+    "counter": {
+      "type": "int",
+      "init": 0
+    },
+    "secret_code": {
+      "type": "int",
+      "init": 4242
+    },
+    "logged_user": {
+      "type": "str",
+      "init": "''"
+    }
+  },
+  "step": {
+    "int": 1,
+    "float": 0.1
+  },
+  "transitions": [
+    {
+      "src": "S0",
+      "dst": "S1",
+      "input": {
+        "symbol": "login",
+        "params": [
+          {
+            "name": "username",
+            "type": "str",
+            "domain": {
+              "regex": "^user\\d{1,4}$"
+            }
+          }
+        ]
+      },
+      "predicate": "matches(username, r\"^user\\\\d{1,4}$\")",
+      "actions": [
+        {
+          "variable": "logged_user",
+          "expression": "username"
+        },
+        {
+          "variable": "counter",
+          "expression": "0"
+        }
+      ],
+      "output": {
+        "symbol": "ok",
+        "params": [
+          {
+            "name": "msg",
+            "expression": "\"welcome\""
+          }
+        ]
+      }
+    },
+    {
+      "src": "S1",
+      "dst": "S2",
+      "input": {
+        "symbol": "submit_code",
+        "params": [
+          {
+            "name": "code",
+            "type": "int",
+            "domain": {
+              "min": 0,
+              "max": 9999
+            }
+          }
+        ]
+      },
+      "predicate": "code == secret_code",
+      "actions": [
+        {
+          "variable": "counter",
+          "expression": "0"
+        }
+      ],
+      "output": {
+        "symbol": "ok",
+        "params": [
+          {
+            "name": "msg",
+            "expression": "\"authenticated\""
+          }
+        ]
+      }
+    },
+    {
+      "src": "S1",
+      "dst": "S1",
+      "input": {
+        "symbol": "submit_code",
+        "params": [
+          {
+            "name": "code",
+            "type": "int",
+            "domain": {
+              "min": 0,
+              "max": 9999
+            }
+          }
+        ]
+      },
+      "predicate": "code != secret_code and counter < 2",
+      "actions": [
+        {
+          "variable": "counter",
+          "expression": "counter + 1"
+        }
+      ],
+      "output": {
+        "symbol": "err",
+        "params": [
+          {
+            "name": "msg",
+            "expression": "\"bad code\""
+          },
+          {
+            "name": "remaining",
+            "expression": "2 - counter"
+          }
+        ]
+      }
+    },
+    {
+      "src": "S1",
+      "dst": "S0",
+      "input": {
+        "symbol": "submit_code",
+        "params": [
+          {
+            "name": "code",
+            "type": "int",
+            "domain": {
+              "min": 0,
+              "max": 9999
+            }
+          }
+        ]
+      },
+      "predicate": "code != secret_code and counter >= 2",
+      "actions": [
+        {
+          "variable": "counter",
+          "expression": "0"
+        },
+        {
+          "variable": "logged_user",
+          "expression": "\"\""
+        }
+      ],
+      "output": {
+        "symbol": "locked",
+        "params": [
+          {
+            "name": "msg",
+            "expression": "\"account locked\""
+          }
+        ]
+      }
+    },
+    {
+      "src": "S2",
+      "dst": "S0",
+      "input": {
+        "symbol": "reset",
+        "params": []
+      },
+      "predicate": "True",
+      "actions": [
+        {
+          "variable": "counter",
+          "expression": "0"
+        },
+        {
+          "variable": "logged_user",
+          "expression": "\"\""
+        }
+      ],
+      "output": {
+        "symbol": "ok",
+        "params": [
+          {
+            "name": "msg",
+            "expression": "\"reset\""
+          }
+        ]
+      }
+    }
+  ]
+}

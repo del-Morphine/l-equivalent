@@ -1,0 +1,390 @@
+{
+  "sequences": [
+    {
+      "input_sequence": [
+        {
+          "symbol": "login",
+          "params": {
+            "username": "user6048"
+          }
+        },
+        {
+          "symbol": "submit_code",
+          "params": {
+            "code": 9115
+          }
+        },
+        {
+          "symbol": "submit_code",
+          "params": {
+            "code": 9115
+          }
+        },
+        {
+          "symbol": "submit_code",
+          "params": {
+            "code": 9115
+          }
+        }
+      ],
+      "output_sequence": [
+        {
+          "symbol": "ok",
+          "params": {
+            "msg": "welcome"
+          }
+        },
+        {
+          "symbol": "err",
+          "params": {
+            "msg": "bad code",
+            "remaining": 1
+          }
+        },
+        {
+          "symbol": "err",
+          "params": {
+            "msg": "bad code",
+            "remaining": 0
+          }
+        },
+        {
+          "symbol": "locked",
+          "params": {
+            "msg": "account locked"
+          }
+        }
+      ],
+      "configuration_trace": [
+        {
+          "state": "S0",
+          "variables": {
+            "counter": 0,
+            "secret_code": 4242,
+            "logged_user": "''"
+          },
+          "label": "S0[counter=0,logged_user='',secret_code=4242]"
+        },
+        {
+          "state": "S1",
+          "variables": {
+            "counter": 0,
+            "secret_code": 4242,
+            "logged_user": "user6048"
+          },
+          "label": "S1[counter=0,logged_user=user6048,secret_code=4242]"
+        },
+        {
+          "state": "S1",
+          "variables": {
+            "counter": 1,
+            "secret_code": 4242,
+            "logged_user": "user6048"
+          },
+          "label": "S1[counter=1,logged_user=user6048,secret_code=4242]"
+        },
+        {
+          "state": "S1",
+          "variables": {
+            "counter": 2,
+            "secret_code": 4242,
+            "logged_user": "user6048"
+          },
+          "label": "S1[counter=2,logged_user=user6048,secret_code=4242]"
+        },
+        {
+          "state": "S0",
+          "variables": {
+            "counter": 0,
+            "secret_code": 4242,
+            "logged_user": ""
+          },
+          "label": "S0[counter=0,logged_user=,secret_code=4242]"
+        }
+      ]
+    },
+    {
+      "input_sequence": [
+        {
+          "symbol": "login",
+          "params": {
+            "username": "user6048"
+          }
+        },
+        {
+          "symbol": "submit_code",
+          "params": {
+            "code": 4242
+          }
+        },
+        {
+          "symbol": "reset",
+          "params": {}
+        },
+        {
+          "symbol": "login",
+          "params": {
+            "username": "user8"
+          }
+        }
+      ],
+      "output_sequence": [
+        {
+          "symbol": "ok",
+          "params": {
+            "msg": "welcome"
+          }
+        },
+        {
+          "symbol": "ok",
+          "params": {
+            "msg": "authenticated"
+          }
+        },
+        {
+          "symbol": "ok",
+          "params": {
+            "msg": "reset"
+          }
+        },
+        {
+          "symbol": "ok",
+          "params": {
+            "msg": "welcome"
+          }
+        }
+      ],
+      "configuration_trace": [
+        {
+          "state": "S0",
+          "variables": {
+            "counter": 0,
+            "secret_code": 4242,
+            "logged_user": "''"
+          },
+          "label": "S0[counter=0,logged_user='',secret_code=4242]"
+        },
+        {
+          "state": "S1",
+          "variables": {
+            "counter": 0,
+            "secret_code": 4242,
+            "logged_user": "user6048"
+          },
+          "label": "S1[counter=0,logged_user=user6048,secret_code=4242]"
+        },
+        {
+          "state": "S2",
+          "variables": {
+            "counter": 0,
+            "secret_code": 4242,
+            "logged_user": "user6048"
+          },
+          "label": "S2[counter=0,logged_user=user6048,secret_code=4242]"
+        },
+        {
+          "state": "S0",
+          "variables": {
+            "counter": 0,
+            "secret_code": 4242,
+            "logged_user": ""
+          },
+          "label": "S0[counter=0,logged_user=,secret_code=4242]"
+        },
+        {
+          "state": "S1",
+          "variables": {
+            "counter": 0,
+            "secret_code": 4242,
+            "logged_user": "user8"
+          },
+          "label": "S1[counter=0,logged_user=user8,secret_code=4242]"
+        }
+      ]
+    },
+    {
+      "input_sequence": [
+        {
+          "symbol": "login",
+          "params": {
+            "username": "user6048"
+          }
+        },
+        {
+          "symbol": "submit_code",
+          "params": {
+            "code": 9115
+          }
+        },
+        {
+          "symbol": "submit_code",
+          "params": {
+            "code": 4242
+          }
+        }
+      ],
+      "output_sequence": [
+        {
+          "symbol": "ok",
+          "params": {
+            "msg": "welcome"
+          }
+        },
+        {
+          "symbol": "err",
+          "params": {
+            "msg": "bad code",
+            "remaining": 1
+          }
+        },
+        {
+          "symbol": "ok",
+          "params": {
+            "msg": "authenticated"
+          }
+        }
+      ],
+      "configuration_trace": [
+        {
+          "state": "S0",
+          "variables": {
+            "counter": 0,
+            "secret_code": 4242,
+            "logged_user": "''"
+          },
+          "label": "S0[counter=0,logged_user='',secret_code=4242]"
+        },
+        {
+          "state": "S1",
+          "variables": {
+            "counter": 0,
+            "secret_code": 4242,
+            "logged_user": "user6048"
+          },
+          "label": "S1[counter=0,logged_user=user6048,secret_code=4242]"
+        },
+        {
+          "state": "S1",
+          "variables": {
+            "counter": 1,
+            "secret_code": 4242,
+            "logged_user": "user6048"
+          },
+          "label": "S1[counter=1,logged_user=user6048,secret_code=4242]"
+        },
+        {
+          "state": "S2",
+          "variables": {
+            "counter": 0,
+            "secret_code": 4242,
+            "logged_user": "user6048"
+          },
+          "label": "S2[counter=0,logged_user=user6048,secret_code=4242]"
+        }
+      ]
+    },
+    {
+      "input_sequence": [
+        {
+          "symbol": "login",
+          "params": {
+            "username": "user6048"
+          }
+        },
+        {
+          "symbol": "submit_code",
+          "params": {
+            "code": 9115
+          }
+        },
+        {
+          "symbol": "submit_code",
+          "params": {
+            "code": 9115
+          }
+        },
+        {
+          "symbol": "submit_code",
+          "params": {
+            "code": 4242
+          }
+        }
+      ],
+      "output_sequence": [
+        {
+          "symbol": "ok",
+          "params": {
+            "msg": "welcome"
+          }
+        },
+        {
+          "symbol": "err",
+          "params": {
+            "msg": "bad code",
+            "remaining": 1
+          }
+        },
+        {
+          "symbol": "err",
+          "params": {
+            "msg": "bad code",
+            "remaining": 0
+          }
+        },
+        {
+          "symbol": "ok",
+          "params": {
+            "msg": "authenticated"
+          }
+        }
+      ],
+      "configuration_trace": [
+        {
+          "state": "S0",
+          "variables": {
+            "counter": 0,
+            "secret_code": 4242,
+            "logged_user": "''"
+          },
+          "label": "S0[counter=0,logged_user='',secret_code=4242]"
+        },
+        {
+          "state": "S1",
+          "variables": {
+            "counter": 0,
+            "secret_code": 4242,
+            "logged_user": "user6048"
+          },
+          "label": "S1[counter=0,logged_user=user6048,secret_code=4242]"
+        },
+        {
+          "state": "S1",
+          "variables": {
+            "counter": 1,
+            "secret_code": 4242,
+            "logged_user": "user6048"
+          },
+          "label": "S1[counter=1,logged_user=user6048,secret_code=4242]"
+        },
+        {
+          "state": "S1",
+          "variables": {
+            "counter": 2,
+            "secret_code": 4242,
+            "logged_user": "user6048"
+          },
+          "label": "S1[counter=2,logged_user=user6048,secret_code=4242]"
+        },
+        {
+          "state": "S2",
+          "variables": {
+            "counter": 0,
+            "secret_code": 4242,
+            "logged_user": "user6048"
+          },
+          "label": "S2[counter=0,logged_user=user6048,secret_code=4242]"
+        }
+      ]
+    }
+  ]
+}

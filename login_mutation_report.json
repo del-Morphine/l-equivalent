@@ -1,0 +1,742 @@
+{
+  "summary": {
+    "tests_total": 4,
+    "mutants_total": 20,
+    "mutants_killed": 18,
+    "mutants_survived": 2,
+    "mutation_score": 0.9,
+    "stop_on_first_failure_per_mutant": false
+  },
+  "reference": {
+    "expected_output_mismatches": [],
+    "tests_with_expected_mismatch": 0
+  },
+  "mutants": [
+    {
+      "id": "mutant_0000",
+      "mutation": {
+        "type": "target_state",
+        "transition_index": 0,
+        "source": "S0",
+        "input_symbol": "login",
+        "from": "S1",
+        "to": "S0"
+      },
+      "survived": false,
+      "killed_by_tests": [
+        "test_0",
+        "test_1",
+        "test_2",
+        "test_3"
+      ],
+      "num_failed_tests": 4,
+      "first_failure": {
+        "test_name": "test_0",
+        "reason": "output_mismatch",
+        "step_index": 1,
+        "input_event": {
+          "symbol": "submit_code",
+          "params": {
+            "code": 9115
+          }
+        },
+        "reference_output": {
+          "symbol": "err",
+          "params": {
+            "msg": "bad code",
+            "remaining": 1
+          }
+        },
+        "mutant_output": null
+      }
+    },
+    {
+      "id": "mutant_0001",
+      "mutation": {
+        "type": "target_state",
+        "transition_index": 0,
+        "source": "S0",
+        "input_symbol": "login",
+        "from": "S1",
+        "to": "S2"
+      },
+      "survived": false,
+      "killed_by_tests": [
+        "test_0",
+        "test_1",
+        "test_2",
+        "test_3"
+      ],
+      "num_failed_tests": 4,
+      "first_failure": {
+        "test_name": "test_0",
+        "reason": "output_mismatch",
+        "step_index": 1,
+        "input_event": {
+          "symbol": "submit_code",
+          "params": {
+            "code": 9115
+          }
+        },
+        "reference_output": {
+          "symbol": "err",
+          "params": {
+            "msg": "bad code",
+            "remaining": 1
+          }
+        },
+        "mutant_output": null
+      }
+    },
+    {
+      "id": "mutant_0002",
+      "mutation": {
+        "type": "output_symbol",
+        "transition_index": 0,
+        "source": "S0",
+        "input_symbol": "login",
+        "from": "ok",
+        "to": "err"
+      },
+      "survived": false,
+      "killed_by_tests": [
+        "test_0",
+        "test_1",
+        "test_2",
+        "test_3"
+      ],
+      "num_failed_tests": 4,
+      "first_failure": {
+        "test_name": "test_0",
+        "reason": "output_mismatch",
+        "step_index": 0,
+        "input_event": {
+          "symbol": "login",
+          "params": {
+            "username": "user6048"
+          }
+        },
+        "reference_output": {
+          "symbol": "ok",
+          "params": {
+            "msg": "welcome"
+          }
+        },
+        "mutant_output": {
+          "symbol": "err",
+          "params": {
+            "msg": "welcome"
+          }
+        }
+      }
+    },
+    {
+      "id": "mutant_0003",
+      "mutation": {
+        "type": "output_symbol",
+        "transition_index": 0,
+        "source": "S0",
+        "input_symbol": "login",
+        "from": "ok",
+        "to": "locked"
+      },
+      "survived": false,
+      "killed_by_tests": [
+        "test_0",
+        "test_1",
+        "test_2",
+        "test_3"
+      ],
+      "num_failed_tests": 4,
+      "first_failure": {
+        "test_name": "test_0",
+        "reason": "output_mismatch",
+        "step_index": 0,
+        "input_event": {
+          "symbol": "login",
+          "params": {
+            "username": "user6048"
+          }
+        },
+        "reference_output": {
+          "symbol": "ok",
+          "params": {
+            "msg": "welcome"
+          }
+        },
+        "mutant_output": {
+          "symbol": "locked",
+          "params": {
+            "msg": "welcome"
+          }
+        }
+      }
+    },
+    {
+      "id": "mutant_0004",
+      "mutation": {
+        "type": "target_state",
+        "transition_index": 1,
+        "source": "S1",
+        "input_symbol": "submit_code",
+        "from": "S2",
+        "to": "S0"
+      },
+      "survived": false,
+      "killed_by_tests": [
+        "test_1"
+      ],
+      "num_failed_tests": 1,
+      "first_failure": {
+        "test_name": "test_1",
+        "reason": "output_mismatch",
+        "step_index": 2,
+        "input_event": {
+          "symbol": "reset",
+          "params": {}
+        },
+        "reference_output": {
+          "symbol": "ok",
+          "params": {
+            "msg": "reset"
+          }
+        },
+        "mutant_output": null
+      }
+    },
+    {
+      "id": "mutant_0005",
+      "mutation": {
+        "type": "target_state",
+        "transition_index": 1,
+        "source": "S1",
+        "input_symbol": "submit_code",
+        "from": "S2",
+        "to": "S1"
+      },
+      "survived": false,
+      "killed_by_tests": [
+        "test_1"
+      ],
+      "num_failed_tests": 1,
+      "first_failure": {
+        "test_name": "test_1",
+        "reason": "output_mismatch",
+        "step_index": 2,
+        "input_event": {
+          "symbol": "reset",
+          "params": {}
+        },
+        "reference_output": {
+          "symbol": "ok",
+          "params": {
+            "msg": "reset"
+          }
+        },
+        "mutant_output": null
+      }
+    },
+    {
+      "id": "mutant_0006",
+      "mutation": {
+        "type": "output_symbol",
+        "transition_index": 1,
+        "source": "S1",
+        "input_symbol": "submit_code",
+        "from": "ok",
+        "to": "err"
+      },
+      "survived": false,
+      "killed_by_tests": [
+        "test_1",
+        "test_2",
+        "test_3"
+      ],
+      "num_failed_tests": 3,
+      "first_failure": {
+        "test_name": "test_1",
+        "reason": "output_mismatch",
+        "step_index": 1,
+        "input_event": {
+          "symbol": "submit_code",
+          "params": {
+            "code": 4242
+          }
+        },
+        "reference_output": {
+          "symbol": "ok",
+          "params": {
+            "msg": "authenticated"
+          }
+        },
+        "mutant_output": {
+          "symbol": "err",
+          "params": {
+            "msg": "authenticated"
+          }
+        }
+      }
+    },
+    {
+      "id": "mutant_0007",
+      "mutation": {
+        "type": "output_symbol",
+        "transition_index": 1,
+        "source": "S1",
+        "input_symbol": "submit_code",
+        "from": "ok",
+        "to": "locked"
+      },
+      "survived": false,
+      "killed_by_tests": [
+        "test_1",
+        "test_2",
+        "test_3"
+      ],
+      "num_failed_tests": 3,
+      "first_failure": {
+        "test_name": "test_1",
+        "reason": "output_mismatch",
+        "step_index": 1,
+        "input_event": {
+          "symbol": "submit_code",
+          "params": {
+            "code": 4242
+          }
+        },
+        "reference_output": {
+          "symbol": "ok",
+          "params": {
+            "msg": "authenticated"
+          }
+        },
+        "mutant_output": {
+          "symbol": "locked",
+          "params": {
+            "msg": "authenticated"
+          }
+        }
+      }
+    },
+    {
+      "id": "mutant_0008",
+      "mutation": {
+        "type": "target_state",
+        "transition_index": 2,
+        "source": "S1",
+        "input_symbol": "submit_code",
+        "from": "S1",
+        "to": "S0"
+      },
+      "survived": false,
+      "killed_by_tests": [
+        "test_0",
+        "test_2",
+        "test_3"
+      ],
+      "num_failed_tests": 3,
+      "first_failure": {
+        "test_name": "test_0",
+        "reason": "output_mismatch",
+        "step_index": 2,
+        "input_event": {
+          "symbol": "submit_code",
+          "params": {
+            "code": 9115
+          }
+        },
+        "reference_output": {
+          "symbol": "err",
+          "params": {
+            "msg": "bad code",
+            "remaining": 0
+          }
+        },
+        "mutant_output": null
+      }
+    },
+    {
+      "id": "mutant_0009",
+      "mutation": {
+        "type": "target_state",
+        "transition_index": 2,
+        "source": "S1",
+        "input_symbol": "submit_code",
+        "from": "S1",
+        "to": "S2"
+      },
+      "survived": false,
+      "killed_by_tests": [
+        "test_0",
+        "test_2",
+        "test_3"
+      ],
+      "num_failed_tests": 3,
+      "first_failure": {
+        "test_name": "test_0",
+        "reason": "output_mismatch",
+        "step_index": 2,
+        "input_event": {
+          "symbol": "submit_code",
+          "params": {
+            "code": 9115
+          }
+        },
+        "reference_output": {
+          "symbol": "err",
+          "params": {
+            "msg": "bad code",
+            "remaining": 0
+          }
+        },
+        "mutant_output": null
+      }
+    },
+    {
+      "id": "mutant_0010",
+      "mutation": {
+        "type": "output_symbol",
+        "transition_index": 2,
+        "source": "S1",
+        "input_symbol": "submit_code",
+        "from": "err",
+        "to": "ok"
+      },
+      "survived": false,
+      "killed_by_tests": [
+        "test_0",
+        "test_2",
+        "test_3"
+      ],
+      "num_failed_tests": 3,
+      "first_failure": {
+        "test_name": "test_0",
+        "reason": "output_mismatch",
+        "step_index": 1,
+        "input_event": {
+          "symbol": "submit_code",
+          "params": {
+            "code": 9115
+          }
+        },
+        "reference_output": {
+          "symbol": "err",
+          "params": {
+            "msg": "bad code",
+            "remaining": 1
+          }
+        },
+        "mutant_output": {
+          "symbol": "ok",
+          "params": {
+            "msg": "bad code",
+            "remaining": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "mutant_0011",
+      "mutation": {
+        "type": "output_symbol",
+        "transition_index": 2,
+        "source": "S1",
+        "input_symbol": "submit_code",
+        "from": "err",
+        "to": "locked"
+      },
+      "survived": false,
+      "killed_by_tests": [
+        "test_0",
+        "test_2",
+        "test_3"
+      ],
+      "num_failed_tests": 3,
+      "first_failure": {
+        "test_name": "test_0",
+        "reason": "output_mismatch",
+        "step_index": 1,
+        "input_event": {
+          "symbol": "submit_code",
+          "params": {
+            "code": 9115
+          }
+        },
+        "reference_output": {
+          "symbol": "err",
+          "params": {
+            "msg": "bad code",
+            "remaining": 1
+          }
+        },
+        "mutant_output": {
+          "symbol": "locked",
+          "params": {
+            "msg": "bad code",
+            "remaining": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "mutant_0012",
+      "mutation": {
+        "type": "target_state",
+        "transition_index": 3,
+        "source": "S1",
+        "input_symbol": "submit_code",
+        "from": "S0",
+        "to": "S1"
+      },
+      "survived": true,
+      "killed_by_tests": [],
+      "num_failed_tests": 0,
+      "first_failure": null
+    },
+    {
+      "id": "mutant_0013",
+      "mutation": {
+        "type": "target_state",
+        "transition_index": 3,
+        "source": "S1",
+        "input_symbol": "submit_code",
+        "from": "S0",
+        "to": "S2"
+      },
+      "survived": true,
+      "killed_by_tests": [],
+      "num_failed_tests": 0,
+      "first_failure": null
+    },
+    {
+      "id": "mutant_0014",
+      "mutation": {
+        "type": "output_symbol",
+        "transition_index": 3,
+        "source": "S1",
+        "input_symbol": "submit_code",
+        "from": "locked",
+        "to": "ok"
+      },
+      "survived": false,
+      "killed_by_tests": [
+        "test_0"
+      ],
+      "num_failed_tests": 1,
+      "first_failure": {
+        "test_name": "test_0",
+        "reason": "output_mismatch",
+        "step_index": 3,
+        "input_event": {
+          "symbol": "submit_code",
+          "params": {
+            "code": 9115
+          }
+        },
+        "reference_output": {
+          "symbol": "locked",
+          "params": {
+            "msg": "account locked"
+          }
+        },
+        "mutant_output": {
+          "symbol": "ok",
+          "params": {
+            "msg": "account locked"
+          }
+        }
+      }
+    },
+    {
+      "id": "mutant_0015",
+      "mutation": {
+        "type": "output_symbol",
+        "transition_index": 3,
+        "source": "S1",
+        "input_symbol": "submit_code",
+        "from": "locked",
+        "to": "err"
+      },
+      "survived": false,
+      "killed_by_tests": [
+        "test_0"
+      ],
+      "num_failed_tests": 1,
+      "first_failure": {
+        "test_name": "test_0",
+        "reason": "output_mismatch",
+        "step_index": 3,
+        "input_event": {
+          "symbol": "submit_code",
+          "params": {
+            "code": 9115
+          }
+        },
+        "reference_output": {
+          "symbol": "locked",
+          "params": {
+            "msg": "account locked"
+          }
+        },
+        "mutant_output": {
+          "symbol": "err",
+          "params": {
+            "msg": "account locked"
+          }
+        }
+      }
+    },
+    {
+      "id": "mutant_0016",
+      "mutation": {
+        "type": "target_state",
+        "transition_index": 4,
+        "source": "S2",
+        "input_symbol": "reset",
+        "from": "S0",
+        "to": "S1"
+      },
+      "survived": false,
+      "killed_by_tests": [
+        "test_1"
+      ],
+      "num_failed_tests": 1,
+      "first_failure": {
+        "test_name": "test_1",
+        "reason": "output_mismatch",
+        "step_index": 3,
+        "input_event": {
+          "symbol": "login",
+          "params": {
+            "username": "user8"
+          }
+        },
+        "reference_output": {
+          "symbol": "ok",
+          "params": {
+            "msg": "welcome"
+          }
+        },
+        "mutant_output": null
+      }
+    },
+    {
+      "id": "mutant_0017",
+      "mutation": {
+        "type": "target_state",
+        "transition_index": 4,
+        "source": "S2",
+        "input_symbol": "reset",
+        "from": "S0",
+        "to": "S2"
+      },
+      "survived": false,
+      "killed_by_tests": [
+        "test_1"
+      ],
+      "num_failed_tests": 1,
+      "first_failure": {
+        "test_name": "test_1",
+        "reason": "output_mismatch",
+        "step_index": 3,
+        "input_event": {
+          "symbol": "login",
+          "params": {
+            "username": "user8"
+          }
+        },
+        "reference_output": {
+          "symbol": "ok",
+          "params": {
+            "msg": "welcome"
+          }
+        },
+        "mutant_output": null
+      }
+    },
+    {
+      "id": "mutant_0018",
+      "mutation": {
+        "type": "output_symbol",
+        "transition_index": 4,
+        "source": "S2",
+        "input_symbol": "reset",
+        "from": "ok",
+        "to": "err"
+      },
+      "survived": false,
+      "killed_by_tests": [
+        "test_1"
+      ],
+      "num_failed_tests": 1,
+      "first_failure": {
+        "test_name": "test_1",
+        "reason": "output_mismatch",
+        "step_index": 2,
+        "input_event": {
+          "symbol": "reset",
+          "params": {}
+        },
+        "reference_output": {
+          "symbol": "ok",
+          "params": {
+            "msg": "reset"
+          }
+        },
+        "mutant_output": {
+          "symbol": "err",
+          "params": {
+            "msg": "reset"
+          }
+        }
+      }
+    },
+    {
+      "id": "mutant_0019",
+      "mutation": {
+        "type": "output_symbol",
+        "transition_index": 4,
+        "source": "S2",
+        "input_symbol": "reset",
+        "from": "ok",
+        "to": "locked"
+      },
+      "survived": false,
+      "killed_by_tests": [
+        "test_1"
+      ],
+      "num_failed_tests": 1,
+      "first_failure": {
+        "test_name": "test_1",
+        "reason": "output_mismatch",
+        "step_index": 2,
+        "input_event": {
+          "symbol": "reset",
+          "params": {}
+        },
+        "reference_output": {
+          "symbol": "ok",
+          "params": {
+            "msg": "reset"
+          }
+        },
+        "mutant_output": {
+          "symbol": "locked",
+          "params": {
+            "msg": "reset"
+          }
+        }
+      }
+    }
+  ],
+  "settings": {
+    "model_path": "C:\\Users\\morph\\Documents\\EFSM\\cht\\present\\login.json",
+    "tests_path": "C:\\Users\\morph\\Documents\\EFSM\\cht\\present\\login_tests.json",
+    "output_path": "C:\\Users\\morph\\Documents\\EFSM\\cht\\present\\login_mutation_report.json",
+    "mutation_types": [
+      "target",
+      "output"
+    ],
+    "max_mutants": null
+  }
+}
